@@ -119,3 +119,55 @@ output_path(str(scenario_key)).mkdir(parents=True, exist_ok=True)
 - All paths return `pathlib.Path` objects, which are automatically converted to strings by pandas and other I/O functions.
 - The utility module calculates `REPO_ROOT` dynamically from the location of `path_utils.py`, so paths remain valid regardless of where the code is run from.
 
+
+# Git hub working flow
+This is a workflow to be sure that: 
+
+- you work with the last code version   
+
+-you don’t erase the work of others 
+
+ 
+
+    Develop & Commit Locally 
+
+    Make changes, run tests, and git commit them to your local feature branch. 
+
+    Status: Changes are safe on your computer but not on the server yet. 
+
+    Push to Remote  
+
+    click "Push origin" in GitHub Desktop. 
+
+    Why: This backs up your work and allows others to see your progress. 
+
+    Crucial Note: Do not merge yet. Just push. 
+
+    The "Sync" Step  
+
+    Before you initiate the merge into main, you must update your feature branch with the very latest changes from main. 
+
+    In GitHub Desktop: 
+
+    Switch to main branch -> Click Pull origin. (sometimes this is optional...) 
+
+    Switch back to your feature branch. 
+
+    Click Branch/Update from main  
+
+    What this does: It merges the latest main (including changes made by others while you were working) into your feature branch. 
+
+    Conflict Check: If others changed the same files you did, GitHub Desktop will ask you to resolve conflicts now, not later. 
+
+    Final Push (If you had conflicts) 
+
+    If you resolved conflicts in Step 3, you must commit and then git push your feature branch again to update the remote version. 
+
+    Merge to Main 
+
+    Now, go to GitHub (website) or use GitHub Desktop to merge your feature branch into main. 
+
+    Result: Since your branch already contains the latest main changes (from Step 3), the merge will be clean, and no files will be overwritten. 
+
+ 
+
