@@ -97,40 +97,51 @@ Do not include temporary files, cache files, or unrelated generated outputs unle
 
 ### Step 4: Stage the Files You Want to Include
 Stage only the files that should be part of the pull request:
+```bash
 git add path/to/file.py
 git add path/to/another_file.csv
+```
 Avoid blindly adding everything unless you are sure all changed files belong in the pull request:
+```bash
 git add .
-Step 5: Commit Your Local Changes
+```
+### Step 5: Commit Your Local Changes
 Create a commit with a clear message:
+```bash
 git commit -m "Update transport module demand calculation"
+```
 Good commit message examples:
+```bash
 git commit -m "Fix labour module output formatting"
 git commit -m "Add buildings energy demand scenario"
 git commit -m "Update industry production capacity inputs"
-Step 6: Push Your Branch to GitHub
+```
+### Step 6: Push Your Branch to GitHub
 Push your development branch:
+```bash
 git push origin dev-your-module-name
+```
 Example:
+```bash
 git push origin dev-transport
+```
 If this is the first time pushing the branch, Git may suggest a command like:
+```bash
 git push --set-upstream origin dev-your-module-name
+```
 You can also run:
+```bash
 git push -u origin dev-your-module-name
-Step 7: Open the Pull Request on GitHub
-Go to the repository on GitHub.
-GitHub may show a button called:
-Compare & pull request
-Click it.
-If the button does not appear:
+```
+### Step 7: Open the Pull Request on GitHub
+Go to the repository on GitHub:
+
 Go to the Pull requests tab.
 Click New pull request.
-Set the base branch to:
-main
-Set the compare branch to your development branch:
-dev-your-module-name
+Set the base branch to: `main`
+Set the compare branch to your development branch: `dev-your-module-name`
 Click Create pull request.
-Step 8: Complete the Pull Request Description
+### Step 8: Complete the Pull Request Description
 The pull request should include:
 Summary of changes.
 Reason for the change.
