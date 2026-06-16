@@ -81,18 +81,21 @@ git switch dev-AFOLU
 ### Step 2: Update Your Branch With the Latest main
 
 Before requesting integration, update your branch with the latest stable version:
-
+```bash
 git fetch origin
 git merge origin/main
-
+```
 If there are conflicts, resolve them locally before continuing.
 
 ### Step 3: Check Which Files Changed
 After making your changes, check what Git sees:
+```bash
 git status
+```
 Review the changed files carefully.
 Do not include temporary files, cache files, or unrelated generated outputs unless they are intentionally part of the change.
-Step 4: Stage the Files You Want to Include
+
+### Step 4: Stage the Files You Want to Include
 Stage only the files that should be part of the pull request:
 git add path/to/file.py
 git add path/to/another_file.csv
