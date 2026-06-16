@@ -194,3 +194,13 @@ Before marking a pull request as `ready-for-integration`, confirm that:
 * No temporary files, cache files, or unnecessary generated files are included.
 
 * Known limitations are clearly described.
+
+## Definition of Done
+A module contribution is considered ready to merge when:
+* The code executes successfully.
+* The relevant module owner has tested the change.
+* Documentation has been updated where needed.
+* The pull request has been reviewed where possible.
+* Any requested changes have been addressed.
+* Integration checks do not reveal blocking issues.
+* The coordinator confirms that `main` will remain stable after merge.
