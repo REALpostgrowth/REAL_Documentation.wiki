@@ -6,7 +6,7 @@
 - [Input Data](Input-Data)
 - [Outputs](Outputs)
 
-## Module Documentation
+## Modules Documentation
 - [DLS](DLS)
 - [Inequality](Inequality)
 - [Regional Consumption](Regional-Consumption)
@@ -15,6 +15,9 @@
 - [Labour](Labour)
 - [AFOLU](AFOLU)
 - [Other Demand](Other-Demand)
+
+## For REAL Modelers
+- [Main Branch Protection Rules](Main-Branch-Protection-Rules)
 
 ## Detailed Manual
 The detailed theoretical documentation is maintained in the repository under:
