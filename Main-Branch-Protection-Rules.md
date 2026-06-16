@@ -36,12 +36,12 @@ This means developers cannot normally push changes directly into main. Instead, 
 **What This Means**
 A pull request creates a review space before the change enters main.
 It allows the team to see:
-Which files changed.
-Why the change was made.
-Which module is affected.
-Whether there are conflicts.
-Whether the change has been reviewed.
-2. At Least One Approval Is Required
+* Which files changed.
+* Why the change was made.
+* Which module is affected.
+* Whether there are conflicts.
+* Whether the change has been reviewed.
+### 2. At Least One Approval Is Required
 A pull request must receive at least one approval before it can be merged into main.
 Recommended setting:
 Required approvals: 1
