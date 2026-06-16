@@ -178,21 +178,13 @@ Major conflicts should be resolved by the relevant module owners.
 Before marking a pull request as `ready-for-integration`, confirm that:
 
 * The branch is up to date with main.
-
 * The model or module runs locally.
-
 * Relevant tests or manual checks have passed.
-
 * Expected outputs are generated.
-
 * Changed inputs, outputs, or assumptions are documented.
-
 * The pull request description is complete.
-
 * Related issues are linked.
-
 * No temporary files, cache files, or unnecessary generated files are included.
-
 * Known limitations are clearly described.
 
 ## Definition of Done
@@ -204,3 +196,41 @@ A module contribution is considered ready to merge when:
 * Any requested changes have been addressed.
 * Integration checks do not reveal blocking issues.
 * The coordinator confirms that `main` will remain stable after merge.
+
+## Weekly Status Update Template
+
+Every friday a Weekly Status Update Template will be send out inluding the following information: 
+
+```bash
+# Weekly Integration Update
+
+## Main Branch Status
+
+Stable / Stable with known issues / Blocked
+
+## Merged This Week
+
+- PR #...
+
+## Pending Pull Requests
+
+- PR #...: awaiting fixes
+- PR #...: awaiting review
+- PR #...: blocked by conflict
+
+## Open Issues and Blockers
+
+- Issue #...: responsible person, current status
+
+## Integration Notes
+
+- Main changes in model behavior
+- Affected modules or outputs
+- Scenarios that should be checked by module owners
+
+## Actions for Next Week
+
+- ...
+```
+
+
