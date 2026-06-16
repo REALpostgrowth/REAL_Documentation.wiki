@@ -63,28 +63,28 @@ A conversation can be resolved when:
 * The reviewer agrees that the issue is no longer blocking.
 * The team decides the concern can be handled later and documents it.
 * This prevents unresolved comments from being ignored.
-4. Force Pushes Are Blocked
+### 4. Force Pushes Are Blocked
 Force pushes to main are blocked.
-What This Means
+**What This Means**
 A force push rewrites Git history. This can remove commits or change the history that other people already have on their computers.
-Blocking force pushes protects the history of main.
+Blocking force pushes protects the history of `main`.
 This helps ensure that:
-The history of main remains clear.
-Commits are not accidentally removed.
-Other developers do not lose track of changes.
-The repository remains easier to debug.
-5. Deletion of main Is Blocked
+* The history of main remains clear.
+* Commits are not accidentally removed.
+* Other developers do not lose track of changes.
+* The repository remains easier to debug.
+### 5. Deletion of main Is Blocked
 The main branch cannot be deleted.
-What This Means
+**What This Means**
 This prevents accidental deletion of the stable branch.
-Since main is the central branch of the repository, deleting it would disrupt the whole team. This rule protects against that risk.
-6. Direct Pushes to main Are Restricted
+Since `main` is the central branch of the repository, deleting it would disrupt the whole team. This rule protects against that risk.
+### 6. Direct Pushes to main Are Restricted
 Direct pushes to main are restricted.
-What This Means
+**What This Means**
 Developers should not push commits directly to main.
-Instead, changes should enter main through pull requests.
+Instead, changes should enter `main` through pull requests.
 This protects the repository by making sure every change has:
-A visible pull request.
-A description.
-A review.
-A clear merge record.
+* A visible pull request.
+* A description.
+* A review.
+* A clear merge record.
