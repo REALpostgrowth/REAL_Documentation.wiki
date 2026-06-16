@@ -37,17 +37,17 @@ The coordinator does not replace module ownership. Module owners remain responsi
 
 ## Weekly Schedule
 
-## Thursday: Pull Request Submission Deadline
+###   Thursday: Pull Request Submission Deadline
 
 Module owners should submit pull requests before Thursday evening.
 
 Pull requests submitted after the deadline may be moved to the following integration cycle unless they are urgent.
 
-## Friday Morning: Integration Window
+###  Friday Morning: Integration Window
 
 The coordinator reviews submitted pull requests, checks whether they are ready, merges approved changes, and runs integration checks.
 
-## Friday Afternoon: Weekly Status Update
+### Friday Afternoon: Weekly Status Update
 
 The coordinator sends a short status update to the team summarizing:
 
