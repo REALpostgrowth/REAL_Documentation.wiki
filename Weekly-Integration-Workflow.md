@@ -143,16 +143,16 @@ Set the compare branch to your development branch: `dev-your-module-name`
 Click Create pull request.
 ### Step 8: Complete the Pull Request Description
 The pull request should include:
-Summary of changes.
-Reason for the change.
-Affected module or modules.
-Affected inputs, outputs, or scenarios.
-Tests or manual checks performed.
-Related issues, if any.
-Known limitations or remaining concerns.
-Step 9: Add the Correct Label
+* Summary of changes.
+* Reason for the change.
+* Affected module or modules.
+* Affected inputs, outputs, or scenarios.
+* Tests or manual checks performed.
+* Related issues, if any.
+* Known limitations or remaining concerns.
+### Step 9: Add the Correct Label
 If the pull request is ready for weekly integration, add:
-ready-for-integration
+`ready-for-integration`
 If it still needs work, add:
 needs-fixes
 If it is blocked by a conflict, missing decision, or dependency, add:
