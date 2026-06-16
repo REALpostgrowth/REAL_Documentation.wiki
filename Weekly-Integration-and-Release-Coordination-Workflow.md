@@ -1,5 +1,3 @@
-# Proposal: Weekly Integration and Release Coordination Workflow
-
 ## Objective
 
 To reduce the workload on the lead developer and improve the stability of the model, I would like to take responsibility for coordinating the weekly integration process. This role would focus on merging module developments into the main branch, testing integrations, tracking issues, and communicating project status.
