@@ -43,27 +43,26 @@ It allows the team to see:
 * Whether the change has been reviewed.
 ### 2. At Least One Approval Is Required
 A pull request must receive at least one approval before it can be merged into main.
-Recommended setting:
-Required approvals: 1
-What This Means
+
+**What This Means**
 At least one other person must review and approve the pull request.
 This helps reduce mistakes because changes are checked before becoming part of the stable model.
 The reviewer should check:
-Whether the change is understandable.
-Whether the affected module is clear.
-Whether the pull request description is complete.
-Whether the change seems safe to merge.
-Whether more testing or clarification is needed.
-3. Review Conversations Must Be Resolved
+* Whether the change is understandable.
+* Whether the affected module is clear.
+* Whether the pull request description is complete.
+* Whether the change seems safe to merge.
+* Whether more testing or clarification is needed.
+### 3. Review Conversations Must Be Resolved
 All review conversations must be resolved before the pull request can be merged.
-What This Means
+**What This Means**
 If someone comments on a pull request with a question, concern, or requested change, that conversation must be addressed before merging.
 A conversation can be resolved when:
-The requested change has been made.
-The question has been answered.
-The reviewer agrees that the issue is no longer blocking.
-The team decides the concern can be handled later and documents it.
-This prevents unresolved comments from being ignored.
+* The requested change has been made.
+* The question has been answered.
+* The reviewer agrees that the issue is no longer blocking.
+* The team decides the concern can be handled later and documents it.
+* This prevents unresolved comments from being ignored.
 4. Force Pushes Are Blocked
 Force pushes to main are blocked.
 What This Means
