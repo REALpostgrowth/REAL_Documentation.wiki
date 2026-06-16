@@ -30,3 +30,20 @@ Select your development branch.
 > [!IMPORTANT]  
 > Do not work directly on:`main`. If you are currently on main, create or switch to a development branch before making changes.
 
+## Step 4: Update Your Branch Before Continuing
+Before requesting integration, make sure your local work is up to date. Click: Fetch Origin
+<img width="932" height="385" alt="image" src="https://github.com/user-attachments/assets/f2db68a4-028d-43a3-9dd5-3b1d8a408934" />
+
+In GitHub Desktop:
+
+1. Make sure you are on your development branch, not `main`.
+2. Click **Branch** in the top menu.
+3. Click **Update from main**.
+
+<img width="752" height="662" alt="image" src="https://github.com/user-attachments/assets/1e54b28c-0568-4a9c-9cfc-6be11378e755" />
+
+This brings the latest changes from `main` into your current development branch.
+
+Use this before opening a pull request, or before asking for integration review.
+
+If GitHub Desktop shows conflicts, stop and ask the Integ
