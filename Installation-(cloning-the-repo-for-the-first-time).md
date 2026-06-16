@@ -1,4 +1,4 @@
-# Installation (cloning the repo for the first time)
+
 
 1. Clone the repository and open the project folder:
    ```bash
