@@ -57,15 +57,95 @@ The coordinator sends a short status update to the team summarizing:
 - Current status of the `main` branch.
 - Actions needed before the next integration cycle.
 
-## Step-by-Step Guide for Module Owners
+## Step-by-Step Guide for Requesting a Pull Request
 
-## Step 1: Create or Update Your Development Branch
+A pull request can only include changes that have been committed to Git and pushed to GitHub.
 
-Before working, make sure your branch is based on the latest version of `main`.
+If changes are only saved locally on a computer, GitHub cannot see them. Module owners must commit and push their branch before requesting integration.
 
-Recommended branch naming:
+### Step 1: Make Sure You Are on Your Development Branch
 
-```text
-dev-module-name
-feature-module-name-description
-fix-module-name-description
+Check your current branch:
+
+```bash
+git branch
+```
+If needed, switch to your development branch:
+```bash
+git switch dev-your-module-name
+```
+Example:
+```bash
+git switch dev-AFOLU
+```
+### Step 2: Update Your Branch With the Latest main
+
+Before requesting integration, update your branch with the latest stable version:
+
+git fetch origin
+git merge origin/main
+
+If there are conflicts, resolve them locally before continuing.
+
+### Step 3: Check Which Files Changed
+After making your changes, check what Git sees:
+git status
+Review the changed files carefully.
+Do not include temporary files, cache files, or unrelated generated outputs unless they are intentionally part of the change.
+Step 4: Stage the Files You Want to Include
+Stage only the files that should be part of the pull request:
+git add path/to/file.py
+git add path/to/another_file.csv
+Avoid blindly adding everything unless you are sure all changed files belong in the pull request:
+git add .
+Step 5: Commit Your Local Changes
+Create a commit with a clear message:
+git commit -m "Update transport module demand calculation"
+Good commit message examples:
+git commit -m "Fix labour module output formatting"
+git commit -m "Add buildings energy demand scenario"
+git commit -m "Update industry production capacity inputs"
+Step 6: Push Your Branch to GitHub
+Push your development branch:
+git push origin dev-your-module-name
+Example:
+git push origin dev-transport
+If this is the first time pushing the branch, Git may suggest a command like:
+git push --set-upstream origin dev-your-module-name
+You can also run:
+git push -u origin dev-your-module-name
+Step 7: Open the Pull Request on GitHub
+Go to the repository on GitHub.
+GitHub may show a button called:
+Compare & pull request
+Click it.
+If the button does not appear:
+Go to the Pull requests tab.
+Click New pull request.
+Set the base branch to:
+main
+Set the compare branch to your development branch:
+dev-your-module-name
+Click Create pull request.
+Step 8: Complete the Pull Request Description
+The pull request should include:
+Summary of changes.
+Reason for the change.
+Affected module or modules.
+Affected inputs, outputs, or scenarios.
+Tests or manual checks performed.
+Related issues, if any.
+Known limitations or remaining concerns.
+Step 9: Add the Correct Label
+If the pull request is ready for weekly integration, add:
+ready-for-integration
+If it still needs work, add:
+needs-fixes
+If it is blocked by a conflict, missing decision, or dependency, add:
+blocked
+If it needs review from another team member, add:
+needs-review
+Step 10: Request Review
+Request review from the relevant person, module owner, or integration coordinator.
+Once the pull request is reviewed, approved, and integration checks pass, it can be merged into main.
+```
