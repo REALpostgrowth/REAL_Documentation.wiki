@@ -151,15 +151,46 @@ The pull request should include:
 * Related issues, if any.
 * Known limitations or remaining concerns.
 ### Step 9: Add the Correct Label
-If the pull request is ready for weekly integration, add:
-`ready-for-integration`
-If it still needs work, add:
-needs-fixes
-If it is blocked by a conflict, missing decision, or dependency, add:
-blocked
-If it needs review from another team member, add:
-needs-review
-Step 10: Request Review
+* If the pull request is ready for weekly integration, add: `ready-for-integration`
+* If it still needs work, add: `needs-fixes`
+* If it is blocked by a conflict, missing decision, or dependency, add: `blocked`
+* If it needs review from another team member, add: `needs-review`
+### Step 10: Request Review
 Request review from the relevant person, module owner, or integration coordinator.
 Once the pull request is reviewed, approved, and integration checks pass, it can be merged into main.
-```
+
+### Step 11: Respond to Review or Integration Feedback
+If the coordinator, the module owner should respond before the Friday integration window when possible.
+Common requested fixes may include:
+* Updating the branch with the latest `main`.
+* Resolving merge conflicts.
+* Adding missing documentation.
+* Explaining output changes.
+* Fixing execution errors.
+* Clarifying affected modules.
+
+### Step 12: Support Conflict Resolution
+If the pull request conflicts with another module or with `main`, the module owner is responsible for helping resolve the conflict.
+Minor conflicts may be handled by the coordinator.
+Major conflicts should be resolved by the relevant module owners.
+
+## Pull Request Readiness Checklist
+Before marking a pull request as `ready-for-integration`, confirm that:
+
+* The branch is up to date with main.
+
+* The model or module runs locally.
+
+* Relevant tests or manual checks have passed.
+
+* Expected outputs are generated.
+
+* Changed inputs, outputs, or assumptions are documented.
+
+* The pull request description is complete.
+
+* Related issues are linked.
+
+* No temporary files, cache files, or unnecessary generated files are included.
+
+* Known limitations are clearly described.
