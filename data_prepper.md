@@ -1,4 +1,3 @@
-# data_prepper
 
 ## 1. Overview
 Short description of what the module does and why it exists.
