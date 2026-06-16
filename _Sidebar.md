@@ -1,17 +1,20 @@
-
 # REAL_IAM Wiki
 
-Welcome to the REAL_IAM model documentation.
+## Start Here
+- [Model Overview](Model-Overview)
+- [How To Run REAL_IAM](How-To-Run-REAL-IAM)
+- [Input Data](Input-Data)
+- [Outputs](Outputs)
 
-## Modules
+## Module Documentation
+- [DLS](DLS)
+- [Inequality](Inequality)
+- [Regional Consumption](Regional-Consumption)
+- [Buildings](Buildings)
+- [Industry](Industry)
+- [Labour](Labour)
+- [AFOLU](AFOLU)
+- [Other Demand](Other-Demand)
 
-| Module | Description |
-|---|---|
-| [DLS](DLS) | Decent Living Standards module |
-| [Inequality](Inequality) | Inequality assumptions and calculations |
-| [Regional Consumption](Regional-Consumption) | Regional consumption patterns and demand |
-| [Buildings](Buildings) | Residential and building-related demand |
-| [Industry](Industry) | Industrial demand and production assumptions |
-| [Labour](Labour) | Labour and employment-related calculations |
-| [AFOLU](AFOLU) | Agriculture, forestry, and land-use module |
-| [Other Demand](Other-Demand) | Other final demand categories |
+## Detailed Manual
+The detailed theoretical documentation is maintained in the repository under:
