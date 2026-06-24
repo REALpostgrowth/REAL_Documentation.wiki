@@ -1,5 +1,5 @@
 ## 1. Overview
-The module sets target activity-levels, and income Gini coefficients, for each region (at each timestep). It does this based upon exogenously defined scenarios, e.g., convergence scenarios where all regions reach the same average activity-levels by a particular year.
+The module sets target activity-levels, and income Gini coefficients, for each region (at each timestep). It does this based upon exogenously defined scenarios, e.g., convergence scenarios where all regions reach the same average activity-levels by a particular year (and the same income Gini coefficient), or scenarios where the lowest consumers in each region reach Decent Living Standards by a given target year.
 
 ## 2. Developers / Maintainers
 - Original developer: Joel Millward-Hopkins
