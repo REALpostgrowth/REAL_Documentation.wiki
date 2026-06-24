@@ -11,14 +11,13 @@ The module sets target activity-levels, and income Gini coefficients, for each r
 This module is upstream of all other modules, aside from the DLS module (and the data prepper that is run prior to any model run). The regional activity levels it produces as targets (and the income Gini coefficients) are thus passed to all other modules to work with for a given timestep. These activity-levels are understood as _targets_, as they can be overidden by constraints implemented in other modules.
 
 ## 4. Main Inputs
-| Input | Type / Format | Source Module or File | Required? | Notes |
-|---|---|---|---|---|
-| Example input | CSV / dataframe / parameter | Module X | Yes | Brief explanation |
+| consumption_scenario | Dictionary | Source TBC | Required | A dictionary specifying and parameterising the exogenous scenario |
+| convergence_levels | Dictionary | Source TBC | Optional | A dictionary specifying convergence levels if a convergence scenarios is being ran |
+| gini_scenario | Dictionary | Source TBC | Required | A dictionary specifying and parameterising the exogenous scenario for income Gini evolution |
 
-## 5. Main Outputs
-| Output | Type / Format | Used By | Notes |
-|---|---|---|---|
-| Example output | CSV / dataframe / object | Module Y | Brief explanation |
+## 5. Main Outputs 
+| activity_state | Dictionary | For all downstream modules | This contains target activity levels for all demand sectors in all regions in the given year |
+| gini_state | Dictionary | For inequality module | This contains Gini coefficients for all regions in the given year |
 
 ## 6. Connections With Other Modules
 As the second-most upstream of all modules, it has numerous interconnections.
