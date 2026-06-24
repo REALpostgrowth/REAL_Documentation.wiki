@@ -23,7 +23,7 @@ This module is upstream of all other modules, aside from the DLS module (and the
 ## 6. Connections With Other Modules
 As the second-most upstream of all modules, it has numerous interconnections.
 
-As a worked example, consider a scenario that aims for all world regions to converge, such that by 2080, activity-levels in each are 2x the minimum required to meet Decent Living Standards. The model flow for a given year is as follows:
+For a worked example, consider a scenario that aims for all world regions to converge, such that by 2080, activity-levels in each are 2x the minimum required to meet Decent Living Standards. The model flow for a given year is as follows:
 
 1. The DLS module produces estimates of how much residential floorspace, for example, is needed on average (in m2/capita), to meet decent living standards in each region.
 2. The regional consumption module can access both this DLS level and the average floorspace in each region in the previous year; from these, it can calculate how much average floorspace in each region should change this year to be on track to meet 2x DLS levels by 2080.
