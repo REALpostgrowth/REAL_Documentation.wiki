@@ -13,7 +13,7 @@ This module is upstream of all other modules, aside from the DLS module (and the
 ## 4. Main Inputs
 | Input | Type / Format | Source Module or File | Required? | Notes |
 |---|---|---|---|---|
-| consumption_scenario | Dictionary | TBC | yes | A dictionary specifying and parameterising the exogenous scenario |
+| consumption_scenario | Dictionary | TBC | Yes | A dictionary specifying and parameterising the exogenous scenario |
 | convergence_levels | Dictionary | TBC | Optional | A dictionary specifying convergence levels if a convergence scenarios is being ran |
 | gini_scenario | Dictionary | TBC | Yes | A dictionary specifying and parameterising the exogenous scenario for income Gini evolution |
 
