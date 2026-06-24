@@ -17,9 +17,11 @@ This module is upstream of all other modules, aside from the DLS module (and the
 | convergence_levels | Dictionary | TBC | Optional | A dictionary specifying convergence levels if a convergence scenarios is being ran |
 | gini_scenario | Dictionary | TBC | Yes | A dictionary specifying and parameterising the exogenous scenario for income Gini evolution |
 
-## 5. Main Outputs 
-| activity_state | Dictionary | For all downstream modules | This contains target activity levels for all demand sectors in all regions in the given year |
-| gini_state | Dictionary | For inequality module | This contains Gini coefficients for all regions in the given year |
+## 5. Main Outputs
+| Output | Type / Format | Used By | Notes |
+|---|---|---|---|
+| activity_state | Dictionary | All downstream modules | This contains target activity levels for all demand sectors in all regions in the given year |
+| gini_state | Dictionary | Inequality module | This contains Gini coefficients for all regions in the given year |
 
 ## 6. Connections With Other Modules
 As the second-most upstream of all modules, it has numerous interconnections.
