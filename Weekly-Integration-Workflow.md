@@ -61,8 +61,8 @@ The coordinator sends a short status update to the team summarizing:
 
 Check out the step-by-step guide that suits your workflow
 
-* [Github with command line](https://github.com/REALpostgrowth/REAL_Documentation/wiki/Step%E2%80%90by%E2%80%90Step-Guide-for-Requesting-a-Pull-Request-Using-GitHub-Desktop)
-* [Github Desktop App](https://github.com/REALpostgrowth/REAL_Documentation/wiki/Step%E2%80%90by%E2%80%90Step-Guide-for-Requesting-a-Pull-Request-using-command-line)
+* [Github with Desktop App](https://github.com/REALpostgrowth/REAL_Documentation/wiki/Step%E2%80%90by%E2%80%90Step-Guide-for-Requesting-a-Pull-Request-Using-GitHub-Desktop)
+* [Github command line](https://github.com/REALpostgrowth/REAL_Documentation/wiki/Step%E2%80%90by%E2%80%90Step-Guide-for-Requesting-a-Pull-Request-using-command-line)
 
 
 ## Pull Request Readiness Checklist
