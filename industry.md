@@ -95,6 +95,7 @@ final_energy/emissions (by carrier/cons region/decile)
 # AFOLU
 # other_demand
 ```
-
+### 10.1. Standalone industry testing
+look for `self._use_mock` and set to `True`. Optional list of material names for the synthetic inputs, default set to `['Steel', 'Cement']`. The default `mock_value` is = 1 and the same for all the synthetic inputs.
 
 ## 11. Useful reads and references
