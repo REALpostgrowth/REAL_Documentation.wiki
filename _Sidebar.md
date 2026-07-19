@@ -19,7 +19,7 @@
 ## For REAL Modelers
 - [Main Branch Protection Rules](Main-Branch-Protection-Rules)
 - [Weekly Integration Workflow](Weekly-Integration-Workflow)
-- []
+- [How to create and classify a github issue](How-to-Create-and-Classify-GitHub-Issues)
 
 ## Detailed Manual
 The detailed theoretical documentation is maintained in the repository under:
