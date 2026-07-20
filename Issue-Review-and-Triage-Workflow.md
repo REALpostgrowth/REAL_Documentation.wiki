@@ -7,7 +7,8 @@ When creating an issue, the author should classify it as a Bug, Task, Feature, o
 The initial classification reflects the author’s best judgement. It may be changed later during triage.
 
 # Workflow
-<img width="1536" height="1024" alt="ChatGPT Image Jul 20, 2026, 09_50_48 AM" src="https://github.com/user-attachments/assets/23655c97-865c-439c-8dba-cc3e8786ac22" />
+<img width="864" height="1821" alt="ChatGPT Image Jul 20, 2026, 09_55_33 AM" src="https://github.com/user-attachments/assets/f098d161-f5b6-448d-97f9-6e50dbaeb4aa" />
+
 
 # 1. Creating an Issue
 
