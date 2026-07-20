@@ -12,7 +12,9 @@ Using the correct issue type helps the team understand what is being requested, 
 All development work may be recorded through GitHub Issues, but every issue must be classified correctly. **Not every issue is a bug.**
 
 # Quick Decision Tree
-<img width="1536" height="1024" alt="ChatGPT Image Jul 19, 2026, 11_48_32 PM" src="https://github.com/user-attachments/assets/b8129caf-9d98-4f62-9b9d-5d8984647cc3" />
+<img width="927" height="1697" alt="ChatGPT Image Jul 20, 2026, 10_02_44 AM" src="https://github.com/user-attachments/assets/2da07787-142b-44a2-9d00-50a90ee79bd8" />
+
+
 
 # 1. Bug
 ## When to create a bug
