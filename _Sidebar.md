@@ -20,6 +20,7 @@
 - [Main Branch Protection Rules](Main-Branch-Protection-Rules)
 - [Weekly Integration Workflow](Weekly-Integration-Workflow)
 - [How to create and classify a github issue](How-to-Create-and-Classify-GitHub-Issues)
+- [Issue review and triage workflow](Issue-Review-and-Triage-Workflow)
 
 ## Detailed Manual
 The detailed theoretical documentation is maintained in the repository under:
