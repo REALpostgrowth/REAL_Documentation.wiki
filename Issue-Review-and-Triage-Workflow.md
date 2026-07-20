@@ -33,7 +33,7 @@ New issues should initially receive the label:
 
 Issues should not be left unclassified. However, the Coordination Team may change the issue type if another category is more appropriate.
 
-2. Biweekly Triage by the Coordination Team
+# 2. Biweekly Triage by the Coordination Team
 
 Every two weeks, the Coordination Team will review all issues created since the previous triage round, as well as relevant older issues that remain open.
 
@@ -60,7 +60,7 @@ During triage, the Coordination Team will:
 
 The Coordination Team will determine whether the issue is:
 
-* Critical
+* Urgent
 * High priority
 * Medium priority
 * Low priority
