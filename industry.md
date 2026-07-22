@@ -57,30 +57,20 @@ _- Data-cleaning assumptions_
 
 ## 8. Parameters / Configuration
 | Parameter | Meaning | Default | Allowed Values | Notes |
-|tech_transition_speed|it selects the column of technology_transition_year that will be activated (p10, p50, p90) in order to assume a faster or slower technological transition in industry (which year will the steady state energy intensities be reached)|fast/central/slow|---|---|
+|---|---|---|---|---|
+|tech_transition_speed|it selects the column of `technology_transition_year` that will be activated (p10, p50, p90) in order to assume a faster or slower technological transition in industry (which year will the steady state energy intensities be reached)|fast/central/slow|---|---|
 
 ## 9. Method Summary
 _Briefly explain the logic, equations, algorithms, or workflow used by the module._
 
-buildings/transport/other material outputs
-↓ (harmonize_material_flows)
+The Industry module converts final material demands from the Buildings, Transport, and Other modules into total industrial production requirements, allocates production across producing regions, and estimates industrial final energy demand. Material demands are first harmonized and scaled using completion coefficients to account for material requirements not yet accounted in the modules (e.g. energy system, or the same industry). Production is then distributed among production regions using exogenous regional shares for each industry (but right now constant over time). Energy demand for those sectors where there is a clear material reference flow (in ton, units, etc.) is calculated as:
 
-↓ (join_material_demand)
+Energy Demand ierqp = Material Production ierqp × Energy Intensity ie
 
-final_materials (summed demands) ---- shares of materials by quantile/region per type of material
+where i = sector, e = energy carrier, r = region of consumption, q = quantile and p = region of production
+Energy intensities are estimated dynamically for each material and energy carrier (right now global average for all production regions). Intensities evolve over time through a linear interpolation between current and future technology-specific values, reaching the target intensity in a scenario-dependent transition year. Additional adjustments are applied when material demand changes substantially relative to the baseline year: if demand is lower, we can assume lower intensities (e.g. more recycling), if demand is higher, we might need to keep using less efficient techs. 
 
-↓ (estimate_total_material_demands) 
-
-total_demands (w/ expansion coefs)
-
-↓ (allocate_demands_to_production)
-
-mat_demands_reg_production (by prod region)
-
-↓ (calculate_impacts_industry + cross-join carriers) 
-
-final_energy (by carrier/prod region/prod cons/quantile)
-
+The module outputs final energy demand by consumption region, quantile, production region, and energy carrier, while storing historical results for scenario analysis and visualization.
 
 
 ## 10. How To Run
