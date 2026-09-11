@@ -15,6 +15,7 @@
 - [Labour](Labour)
 - [AFOLU](AFOLU)
 - [Other Demand](Other-Demand)
+- [Energy](Energy)
 
 ## For REAL Modelers
 - [Main Branch Protection Rules](Main-Branch-Protection-Rules)
