@@ -1,14 +1,14 @@
 ## 1. Overview
-The Energy Supply Module handles the electricity generation sector of the REAL-IAM framework. It dynamically aggregates bottom-up final electricity demand from upstream sectors, determines the evolving technology mix (renewables vs. fossil fuels) based on empirically grounded baselines and exogenous scenarios, and calculates the resulting physical grid requirements, including primary energy inputs, installed physical capacity (GW), and emissions.
+The Energy Supply Module handles the electricity generation sector of the REAL-IAM framework. It dynamically aggregates bottom-up final electricity demand from upstream sectors, determines the evolving technology mix (renewables vs. fossil fuels) based on empirically grounded baselines and exogenous scenarios, and calculates the resulting physical requirements, including primary energy inputs and installed physical capacity (GW).
 
 ## 2. Developers / Maintainers
 - **Original developer:** Yannick Oswald 
 - **Current maintainer:** REAL Team
-- **Contact:** [Insert Contact]
+- **Contact:** y-oswald@web.de
 - **Last updated:** September 11, 2026
 
 ## 3. Purpose in REAL_IAM
-This module bridges the gap between end-use energy demand and physical energy supply. It ensures strict mass-energy balance across the macroeconomic framework by converting aggregate "at-the-plug" electricity demand into secondary generation requirements, simulating the structural transition of the grid toward renewable energy, and translating those generation volumes into environmental and material footprints for downstream allocation.
+This module bridges the gap between end-use energy demand and physical energy supply. It ensures strict energy accounting, converting aggregate "at-the-plug" electricity demand into secondary generation requirements, primary energy, and generation capacity. It also simulates the transition of the grid toward renewable energy.
 
 ## 4. Main Inputs
 | Input | Type / Format | Source Module or File | Required? | Notes |
@@ -23,16 +23,14 @@ This module bridges the gap between end-use energy demand and physical energy su
 | Output | Type / Format | Used By | Notes |
 |---|---|---|---|
 | `energy_state` | Nested dict | Downstream Modules | Allocated generation (TWh) by region and quantile. |
-| `material_state` | Nested dict | Downstream Modules | Primary combustible fuel inputs (TJ) by region/quantile. |
+| `material_state` | Nested dict | Downstream Modules | Material resource footprints for grid infrastructure? NOT DONE YET |
 | `capacity_state` | Nested dict | Downstream Modules | Required installed capacity (GW) by region/quantile. |
-| `Emissions_Mt` | DataFrame | Emissions Module | Direct CO2 and upstream WTT CO2e by carrier. |
-| `Generation_TWh` | DataFrame | Global Trackers | Total absolute generation mix over time. |
+
 
 ## 6. Connections With Other Modules
 | Connected Module | Direction | What Is Exchanged | Notes |
 |---|---|---|---|
 | `buildings`, `transport`, `industry`, `other_demand`, `labour` | Input from | Final electricity demand (TWh, TJ, GJ, MJ) | Dynamic demand aggregated per timestep. |
-| Emissions Module | Output to | `Emissions_Mt` | WTT and direct combustion emissions. |
 | Inequality / Downstream | Output to | `energy_state`, `capacity_state` | Quantile-level footprint distributions. |
 
 ## 7. Key Assumptions
@@ -58,32 +56,47 @@ The module executes generation modeling in two distinct phases: exogenous scenar
 
 ### 9.1 Modeling Renewable Trajectories
 Growth rates for renewables $g(t)$ surge before decaying to zero, modeled via a modified Gaussian function:
+
 $$g(t) = g_0 \cdot \exp\left[ c(t-t_0) - k(t-t_0)^2 \right]$$
+
 Where $g_0$ is the base-year growth rate and $t_0$ is the base year. The time at which the growth rate reaches its global maximum occurs exactly at $t_{peak} = t_0 + \frac{c}{2k}$. The total energy generated from a renewable source $RE_t$ is updated discretely:
+
 $$RE_t = RE_{t-1} \left( 1 + g_0 \cdot \exp\left[ c(t-t_0) - k(t-t_0)^2 \right] \right)$$
 
 ### 9.2 Modeling Fossil Fuel Trajectories
 Fossil fuels are modeled using a linear phase-out growth rate:
+
 $$g(t) = g_0 - \frac{t - t_0}{\lambda}$$
+
 The peak year $t_{peak}$ occurs the moment the growth rate crosses zero ($t_{peak} = t_0 + g_0 \cdot \lambda$). The absolute generation volume $FE_t$ contracts when the rate becomes negative, bound by zero:
+
 $$FE_t = \max\left(0, FE_{t-1} \left[ 1 + g_0 - \frac{t - t_0}{\lambda} \right]\right)$$
 
 ### 9.3 Scenario Calibration Algorithm
 To connect empirical baselines to future scenario targets, the model utilizes `scipy.optimize` (Brent's algorithm). For every carrier $i$, the target energy volume $E_{i}^*$ at the target year is established:
+
 $$E_{i}^* = s_i \cdot D_{target}$$
+
 The solver minimizes a squared-error loss function $L(x_i)$ by adjusting the shape parameter $x_i$ ($k$ for renewables, $\lambda$ for fossils) to match the target:
+
 $$L(x_i) = \left( \hat{E}_{i, t_{target}}(x_i) - E_{i}^* \right)^2$$
+
 Once optimized, the relative share $s_{i,t}$ for any carrier at any intermediate year $t$ is normalized against the sum of all simulated carriers:
+
 $$s_{i,t} = \frac{\hat{E}_{i,t}(x_i^*)}{\sum_{j} \hat{E}_{j,t}(x_j^*)}$$
 
 ### 9.4 Dynamic Scaling to Endogenous Demand
 To ensure strict mass-energy balance across the REAL-IAM framework, the absolute volumes $\hat{E}_{i,t}$ are **not** used at runtime. Instead, final electricity demand $D_{final, t}$ is aggregated from upstream sectors and converted to secondary generation demand $D_{sec, t}$ via the loss factor $\eta_{loss}$:
+
 $$D_{sec, t} = \frac{D_{final, t}}{1 - \eta_{loss}}$$
+
 The actual allocated generation $E_{i,t}^{actual}$ is calculated by multiplying the theoretical calibrated share by the dynamic endogenous demand:
+
 $$E_{i,t}^{actual} = s_{i,t} \cdot D_{sec, t}$$
 
 ### 9.5 Physical Derivations (Capacity & Primary Energy)
 The module reasons backward from final energy to determine physical requirements. Primary energy is derived by dividing secondary generation by thermal efficiency. Installed capacity (GW) is calculated using region-specific capacity factors ($CF$) based on an 8,760-hour non-leap year:
+
 $$Capacity\ (GW) = \frac{Generation\ (TWh)}{8.76 \times CF}$$
 
 ## 10. How To Run
@@ -99,7 +112,7 @@ energy_supply.calibrate_and_add_carrier(name='UPV', carrier_type='renewable', V0
 
 # 3. Execute runtime step (Endogenous Loop)
 energy_state, material_state = energy_supply.compute_step()
-
+```
 
 ## 11. Useful reads and references
 
