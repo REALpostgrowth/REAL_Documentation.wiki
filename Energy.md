@@ -36,7 +36,7 @@ This module bridges the gap between end-use energy demand and physical energy su
 ## 7. Key Assumptions
 - **Trajectory Dynamics:** Renewable energy carriers (including nuclear) follow S-curve dynamics (accelerating then saturating). Fossil fuel carriers follow a linear phase-out trajectory, peaking in the near future and declining toward zero.
 - **Optimization Constraint ($c$ vs $k$):** In the renewable S-curve equation, the acceleration parameter $c$ is strictly fixed, while the decay parameter $k$ is optimized. Allowing both to vary would create infinite solutions; $k$ is chosen as the free variable because it dictates the saturation level.
-- **Fossil Phase-Out Penalty:** For fossil fuels targeting a complete phase-out (target = 0), a heavy algorithmic penalty ($1 \times 10^9$) is applied if the simulated trajectory reaches zero prematurely. This forces the solver to yield a managed decline extending exactly to the target year.
+- **Fossil Phase-Out Penalty:** This is just a technical issue. For fossil fuels targeting a complete phase-out (target = 0), a heavy algorithmic penalty ($1 \times 10^9$) is applied if the simulated trajectory reaches zero prematurely. This forces the solver to yield a managed decline extending exactly to the target year. Without a penalty, the solver might randomly pick a $\lambda$ that causes coal to completely vanish by 2032, triggering a massive, unrealistic shock.
 - **Runtime Decoupling (Dynamic Scaling):** The absolute energy targets ($D_{target}$) from exogenous scenarios are *only* used to calibrate the shape of the technology mix curves. During runtime, actual generation volumes are scaled dynamically to match endogenous bottom-up demand.
 - **Grid Stability:** Grid transmission losses are assumed to be a constant flat rate ($\eta_{loss} = 7\%$) globally.
 - **Capacity Factors:** Installed capacity calculations rely on constant, region-specific capacity factors that average out climate variability and maintenance downtime over the year.
@@ -86,7 +86,7 @@ Once optimized, the relative share $s_{i,t}$ for any carrier at any intermediate
 $$s_{i,t} = \frac{\hat{E}_{i,t}(x_i^*)}{\sum_{j} \hat{E}_{j,t}(x_j^*)}$$
 
 ### 9.4 Dynamic Scaling to Endogenous Demand
-To ensure strict mass-energy balance across the REAL-IAM framework, the absolute volumes $\hat{E}_{i,t}$ are **not** used at runtime. Instead, final electricity demand $D_{final, t}$ is aggregated from upstream sectors and converted to secondary generation demand $D_{sec, t}$ via the loss factor $\eta_{loss}$:
+To ensure strict energy/material balance across the REAL-IAM framework, the absolute volumes Ê<sub>i,t</sub> are **not** used at runtime. Instead, final electricity demand D<sub>final,t</sub> is aggregated from upstream sectors and converted to secondary generation demand D<sub>sec,t</sub> via the loss factor &eta;<sub>loss</sub>::
 
 $$D_{sec, t} = \frac{D_{final, t}}{1 - \eta_{loss}}$$
 
@@ -98,6 +98,38 @@ $$E_{i,t}^{actual} = s_{i,t} \cdot D_{sec, t}$$
 The module reasons backward from final energy to determine physical requirements. Primary energy is derived by dividing secondary generation by thermal efficiency. Installed capacity (GW) is calculated using region-specific capacity factors ($CF$) based on an 8,760-hour non-leap year:
 
 $$Capacity\ (GW) = \frac{Generation\ (TWh)}{8.76 \times CF}$$
+
+**Thermal Efficiencies**
+Combustible carriers are penalized by their thermal conversion efficiencies to calculate raw primary fuel requirements. 
+
+| Energy Carrier | Thermal Efficiency |
+|---|---|
+| Gas | 45% |
+| Coal | 38% |
+| Oil | 35% |
+| Liquid Biomass | 35% |
+| Solid Biomass | 30% |
+
+> Non-combustible renewables (e.g., Solar, Wind, Hydro, Nuclear) do not undergo thermal conversion in this module and operate at a 1:1 ratio (efficiency = 100%) for accounting purposes.
+
+**Capacity Factors**
+Capacity factors represent the long-run annual generation potential, accounting for weather intermittency, maintenance availability, and grid curtailment. The module defines distinct capacity factors across 10 global IAM regions (e.g., UPV is 25% in Africa but 13% in Europe). 
+
+Below is a snapshot of the **World** average baseline parameters used in the model:
+
+| Generation Carrier | World Average Capacity Factor |
+|---|---|
+| Nuclear | 90% |
+| Coal | 60% |
+| Gas | 50% |
+| Liquid Biomass | 50% |
+| Hydro | 45% |
+| Offshore Wind | 45% |
+| Onshore Wind | 35% |
+| Oil | 30% |
+| Utility Solar PV (UPV) | 20% |
+| Distributed Solar PV (DPV) | 15% |
+
 
 ## 10. How To Run
 ```bash
