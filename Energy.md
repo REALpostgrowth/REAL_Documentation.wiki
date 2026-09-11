@@ -1,60 +1,108 @@
 ## 1. Overview
-Short description of what the module does and why it exists.
+The Energy Supply Module handles the electricity generation sector of the REAL-IAM framework. It dynamically aggregates bottom-up final electricity demand from upstream sectors, determines the evolving technology mix (renewables vs. fossil fuels) based on empirically grounded baselines and exogenous scenarios, and calculates the resulting physical grid requirements, including primary energy inputs, installed physical capacity (GW), and emissions.
 
 ## 2. Developers / Maintainers
-- Original developer:
-- Current maintainer:
-- Contact:
-- Last updated:
+- **Original developer:** Yannick Oswald 
+- **Current maintainer:** REAL Team
+- **Contact:** [Insert Contact]
+- **Last updated:** September 11, 2026
 
 ## 3. Purpose in REAL_IAM
-Explain the role of this module in the broader model/workflow.
+This module bridges the gap between end-use energy demand and physical energy supply. It ensures strict mass-energy balance across the macroeconomic framework by converting aggregate "at-the-plug" electricity demand into secondary generation requirements, simulating the structural transition of the grid toward renewable energy, and translating those generation volumes into environmental and material footprints for downstream allocation.
 
 ## 4. Main Inputs
 | Input | Type / Format | Source Module or File | Required? | Notes |
 |---|---|---|---|---|
-| Example input | CSV / dataframe / parameter | Module X | Yes | Brief explanation |
+| `energy_state` (Electricity) | Nested dict (Region/Quantile/DF) | `buildings`, `transport`, `industry`, `other_demand`, `labour` | Yes | Disaggregated final electricity demand. |
+| Scenario Target Year ($t_{target}$) | Parameter (Int) | Exogenous Scenario Data | Yes | E.g., 2050 or 2100. |
+| Target Generation Share ($s_i$) | Parameter (Float) | Exogenous Scenario Data | Yes | Percentage share for each carrier at $t_{target}$. |
+| Total Target Demand ($D_{target}$) | Parameter (Float) | Exogenous Scenario Data | Yes | Absolute demand reference used *only* for curve calibration. |
+| Empirical Growth Rates ($g_0$) | Parameter (Float) | Historic Data / Prepper | Yes | Base-year growth rate for each energy carrier. |
 
 ## 5. Main Outputs
 | Output | Type / Format | Used By | Notes |
 |---|---|---|---|
-| Example output | CSV / dataframe / object | Module Y | Brief explanation |
+| `energy_state` | Nested dict | Downstream Modules | Allocated generation (TWh) by region and quantile. |
+| `material_state` | Nested dict | Downstream Modules | Primary combustible fuel inputs (TJ) by region/quantile. |
+| `capacity_state` | Nested dict | Downstream Modules | Required installed capacity (GW) by region/quantile. |
+| `Emissions_Mt` | DataFrame | Emissions Module | Direct CO2 and upstream WTT CO2e by carrier. |
+| `Generation_TWh` | DataFrame | Global Trackers | Total absolute generation mix over time. |
 
 ## 6. Connections With Other Modules
-Describe dependencies and relationships.
-
 | Connected Module | Direction | What Is Exchanged | Notes |
 |---|---|---|---|
-| Module A | Input from | Data / parameters | |
-| Module B | Output to | Results / indicators | |
+| `buildings`, `transport`, `industry`, `other_demand`, `labour` | Input from | Final electricity demand (TWh, TJ, GJ, MJ) | Dynamic demand aggregated per timestep. |
+| Emissions Module | Output to | `Emissions_Mt` | WTT and direct combustion emissions. |
+| Inequality / Downstream | Output to | `energy_state`, `capacity_state` | Quantile-level footprint distributions. |
 
 ## 7. Key Assumptions
-List assumptions made by the module, for example:
-- Spatial scale
-- Temporal resolution
-- Units
-- Scenario assumptions
-- Data-cleaning assumptions
+- **Trajectory Dynamics:** Renewable energy carriers (including nuclear) follow S-curve dynamics (accelerating then saturating). Fossil fuel carriers follow a linear phase-out trajectory, peaking in the near future and declining toward zero.
+- **Optimization Constraint ($c$ vs $k$):** In the renewable S-curve equation, the acceleration parameter $c$ is strictly fixed, while the decay parameter $k$ is optimized. Allowing both to vary would create infinite solutions; $k$ is chosen as the free variable because it dictates the saturation level.
+- **Fossil Phase-Out Penalty:** For fossil fuels targeting a complete phase-out (target = 0), a heavy algorithmic penalty ($1 \times 10^9$) is applied if the simulated trajectory reaches zero prematurely. This forces the solver to yield a managed decline extending exactly to the target year.
+- **Runtime Decoupling (Dynamic Scaling):** The absolute energy targets ($D_{target}$) from exogenous scenarios are *only* used to calibrate the shape of the technology mix curves. During runtime, actual generation volumes are scaled dynamically to match endogenous bottom-up demand.
+- **Grid Stability:** Grid transmission losses are assumed to be a constant flat rate ($\eta_{loss} = 7\%$) globally.
+- **Capacity Factors:** Installed capacity calculations rely on constant, region-specific capacity factors that average out climate variability and maintenance downtime over the year.
 
 ## 8. Parameters / Configuration
 | Parameter | Meaning | Default | Allowed Values | Notes |
 |---|---|---|---|---|
+| `transmission_loss_factor` ($\eta_{loss}$) | Grid efficiency loss | 0.07 | 0.0 - 1.0 | Scales final demand to secondary generation. |
+| `c` | Renewable acceleration term | Fixed (Scenario dependent) | > 0 | Allows initial growth to exceed base year. |
+| `k` | Renewable decay term | Optimized | > 0 | Forces asymptotic saturation. |
+| $\lambda$ | Fossil phase-out speed | Optimized | > 0 | Dictates step-size of decline. |
+| `thermal_efficiencies` | Primary energy conversion | Carrier specific | 0.0 - 1.0 | Penalizes combustible carriers (e.g., Coal = 0.38). |
 
 ## 9. Method Summary
-Briefly explain the logic, equations, algorithms, or workflow used by the module.
+
+The module executes generation modeling in two distinct phases: exogenous scenario calibration (Step 1-4) and endogenous runtime scaling (Step 5-6).
+
+### 9.1 Modeling Renewable Trajectories
+Growth rates for renewables $g(t)$ surge before decaying to zero, modeled via a modified Gaussian function:
+$$g(t) = g_0 \cdot \exp\left[ c(t-t_0) - k(t-t_0)^2 \right]$$
+Where $g_0$ is the base-year growth rate and $t_0$ is the base year. The time at which the growth rate reaches its global maximum occurs exactly at $t_{peak} = t_0 + \frac{c}{2k}$. The total energy generated from a renewable source $RE_t$ is updated discretely:
+$$RE_t = RE_{t-1} \left( 1 + g_0 \cdot \exp\left[ c(t-t_0) - k(t-t_0)^2 \right] \right)$$
+
+### 9.2 Modeling Fossil Fuel Trajectories
+Fossil fuels are modeled using a linear phase-out growth rate:
+$$g(t) = g_0 - \frac{t - t_0}{\lambda}$$
+The peak year $t_{peak}$ occurs the moment the growth rate crosses zero ($t_{peak} = t_0 + g_0 \cdot \lambda$). The absolute generation volume $FE_t$ contracts when the rate becomes negative, bound by zero:
+$$FE_t = \max\left(0, FE_{t-1} \left[ 1 + g_0 - \frac{t - t_0}{\lambda} \right]\right)$$
+
+### 9.3 Scenario Calibration Algorithm
+To connect empirical baselines to future scenario targets, the model utilizes `scipy.optimize` (Brent's algorithm). For every carrier $i$, the target energy volume $E_{i}^*$ at the target year is established:
+$$E_{i}^* = s_i \cdot D_{target}$$
+The solver minimizes a squared-error loss function $L(x_i)$ by adjusting the shape parameter $x_i$ ($k$ for renewables, $\lambda$ for fossils) to match the target:
+$$L(x_i) = \left( \hat{E}_{i, t_{target}}(x_i) - E_{i}^* \right)^2$$
+Once optimized, the relative share $s_{i,t}$ for any carrier at any intermediate year $t$ is normalized against the sum of all simulated carriers:
+$$s_{i,t} = \frac{\hat{E}_{i,t}(x_i^*)}{\sum_{j} \hat{E}_{j,t}(x_j^*)}$$
+
+### 9.4 Dynamic Scaling to Endogenous Demand
+To ensure strict mass-energy balance across the REAL-IAM framework, the absolute volumes $\hat{E}_{i,t}$ are **not** used at runtime. Instead, final electricity demand $D_{final, t}$ is aggregated from upstream sectors and converted to secondary generation demand $D_{sec, t}$ via the loss factor $\eta_{loss}$:
+$$D_{sec, t} = \frac{D_{final, t}}{1 - \eta_{loss}}$$
+The actual allocated generation $E_{i,t}^{actual}$ is calculated by multiplying the theoretical calibrated share by the dynamic endogenous demand:
+$$E_{i,t}^{actual} = s_{i,t} \cdot D_{sec, t}$$
+
+### 9.5 Physical Derivations (Capacity & Primary Energy)
+The module reasons backward from final energy to determine physical requirements. Primary energy is derived by dividing secondary generation by thermal efficiency. Installed capacity (GW) is calculated using region-specific capacity factors ($CF$) based on an 8,760-hour non-leap year:
+$$Capacity\ (GW) = \frac{Generation\ (TWh)}{8.76 \times CF}$$
 
 ## 10. How To Run
 ```bash
-# Example command or script
-# DLS
-# inequality
-# regional_consumption
-# buildings
-# industry
-# labour
-# AFOLU
-# other_demand
-```
+# The module is instantiated and executed dynamically by the overarching model runner.
+# Ensure upstream modules are executed prior to triggering the supply compute step.
+
+# 1. Initialize with target demand and bounds
+energy_supply = EnergySupplyModule(model=REAL_IAM, total_target_demand=60000)
+
+# 2. Run calibration for carriers (Exogenous Setup Phase)
+energy_supply.calibrate_and_add_carrier(name='UPV', carrier_type='renewable', V0=1500, target_share_pct=40, g0=0.15, fixed_param=0.02)
+
+# 3. Execute runtime step (Endogenous Loop)
+energy_state, material_state = energy_supply.compute_step()
 
 
 ## 11. Useful reads and references
+
+Zhu, Z., Mao, H., Yu, R. et al. (2026). Integrated planning of net-zero power systems for all. Nat Energy. https://doi.org/10.1038/s41560-026-02054-1
+
+SciPy Optimization Documentation (Brent's Algorithm): https://docs.scipy.org/doc/scipy/reference/optimize.html
