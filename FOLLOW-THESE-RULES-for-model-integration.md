@@ -2,25 +2,28 @@
 -State of (output) variables for each module
 -Story of (output) variables
 
-**Units**
+**Canonical Units**
 
 Throughout all modules, units should be consistent for consumption, production, imports and exports
 
-Materials: Mt
-Energy: TJ
+Materials: **Mt**
+Energy: **TJ**
 
 **State object structure**
 
 State objects should have a consistent structure:
 
-dictionaries with region as the first key, quantile as the second if applicable
+Dictionaries with region as the first key, quantile as the second if applicable
 
 Inside should be dataframes, where the index is the variable (e.g., energy carrier or material category), and a 'value' column contains the data, and 'unit' column the units, which for materials and energy should match the canonical units.
 
 **Story object structure**
+
 (numpy array with I think variable structure, but Vivian can confirm)
 
 **Energy carriers considered**
+
+See module class
 
 **Materials considered**
 
@@ -28,5 +31,12 @@ Inside should be dataframes, where the index is the variable (e.g., energy carri
 
 **Useful ways of access shared data**
 
+All attributes in the (parent) module class are inherited, so can be accessed simply via: self.attribute_name
+
+Attributes in the model class must be accessed via self.model.attribute_name
+
+Attributes from other modules are accessed via self.model.module_name.attribute_name
+
+Below are some key attributes and how to access these:
 self.model.data_prepper.regions
 self.quantiles, etc.
