@@ -11,11 +11,13 @@
 - [Inequality](Inequality)
 - [Regional Consumption](Regional-Consumption)
 - [Buildings](Buildings)
-- [Industry](Industry)
-- [Labour](Labour)
-- [AFOLU](AFOLU)
+- [Transport](Transport)
 - [Other Demand](Other-Demand)
+- [Trade](Trade)
+- [Industry](Industry)
+- [AFOLU](AFOLU)
 - [Energy](Energy)
+- [Labour](Labour)
 
 ## For REAL Modelers
 - [Follow these rules for Model Integration](Follow-these-rules-for-Model-Integration)
