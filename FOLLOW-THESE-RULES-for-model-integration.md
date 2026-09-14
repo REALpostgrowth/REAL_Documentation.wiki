@@ -9,13 +9,12 @@ Energy: **TJ**
 
 State objects should have a consistent structure:
 
-Dictionaries with region as the first key, quantile as the second if applicable
+Dictionaries with region as the first key, quantile as the second if applicable.
 
 Inside should be dataframes, where the index is the variable (e.g., energy carrier or material category), and a 'value' column contains the data, and 'unit' column the units, which for materials and energy should match the canonical units.
 
 **Story object structure**
-
-(numpy array with I think variable structure, but Vivian can confirm)
+numpy array with dim 1 region, dim 2 quantiles, dim 3 the subcategory (e.g passenger modes), dim 4 the years. Use the method from the module parent class (with super() )
 
 **Energy carriers considered**
 
