@@ -1,7 +1,3 @@
--Call the start year, the actual year time step, and the final year with respectively self.model.start_year, self.model.year and self.model.horizon_year
--State of (output) variables for each module
--Story of (output) variables
-
 **Canonical Units**
 
 Throughout all modules, units should be consistent for consumption, production, imports and exports
@@ -27,7 +23,15 @@ See module class
 
 **Materials considered**
 
+See module class
+
 **Emissions considered**
+
+See module class
+
+**Other shared assumptions**
+
+E.g., conversion factors for materials (like concrete to cement) and energy (gasoline to crude oil)
 
 **Useful ways of access shared data**
 
@@ -40,3 +44,9 @@ Attributes from other modules are accessed via self.model.module_name.attribute_
 Below are some key attributes and how to access these:
 self.model.data_prepper.regions
 self.quantiles, etc.
+
+
+----
+-Call the start year, the actual year time step, and the final year with respectively self.model.start_year, self.model.year and self.model.horizon_year
+-State of (output) variables for each module
+-Story of (output) variables
