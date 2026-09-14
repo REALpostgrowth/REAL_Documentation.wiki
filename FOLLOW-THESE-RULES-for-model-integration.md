@@ -1,1 +1,3 @@
 -Call the start year, the actual year time step, and the final year with respectively self.model.start_year, self.model.year and self.model.horizon_year
+-State of (output) variables for each module
+-Story of (output) variables
