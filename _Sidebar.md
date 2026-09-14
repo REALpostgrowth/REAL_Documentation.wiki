@@ -18,7 +18,7 @@
 - [Energy](Energy)
 
 ## For REAL Modelers
-- [Model Integration: Follow these rules]
+- [Model Integration: Follow these rules](Model Integration: Follow these rules)
 - [Main Branch Protection Rules](Main-Branch-Protection-Rules)
 - [Weekly Integration Workflow](Weekly-Integration-Workflow)
 - [How to create and classify a github issue](How-to-Create-and-Classify-GitHub-Issues)
