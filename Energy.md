@@ -45,10 +45,18 @@ This module bridges the gap between end-use energy demand and physical energy su
 | Parameter | Meaning | Default | Allowed Values | Notes |
 |---|---|---|---|---|
 | `transmission_loss_factor` ($\eta_{loss}$) | Grid efficiency loss | 0.07 | 0.0 - 1.0 | Scales final demand to secondary generation. |
-| `c` | Renewable acceleration term | Fixed (Scenario dependent) | > 0 | Allows initial growth to exceed base year. |
-| `k` | Renewable decay term | Optimized | > 0 | Forces asymptotic saturation. |
-| $\lambda$ | Fossil phase-out speed | Optimized | > 0 | Dictates step-size of decline. |
 | `thermal_efficiencies` | Primary energy conversion | Carrier specific | 0.0 - 1.0 | Penalizes combustible carriers (e.g., Coal = 0.38). |
+
+
+### Transition Curve Parameters
+
+| Parameter | Meaning | Low Ambition (Slow Transition) | High Ambition (Rapid Transition) | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **$V_0$** | Initial baseline volume | *Empirical* | *Empirical* | Exogenous starting condition in the base year (TJ). |
+| **$g_0$** | Initial empirical growth rate | **~0.05** (Renewables)<br>**> 0.0** (Fossils) | **> 0.20** (Renewables)<br>**< 0.0** (Fossils) | Current trajectory. Renewables start fast; fossils are forced into immediate decline. |
+| **$c$** | Renewable momentum | **0.01 - 0.03** | **0.05 - 0.15** | Captures positive feedback (e.g., Wright's Law). Higher values allow growth to accelerate before saturating. |
+| **$k$** | Renewable saturation limit | *Optimized (High)* | *Optimized (Low)* | Solved endogenously. A highly constrained grid forces a large $k$, halting exponential growth early. |
+| **$\lambda$** | Fossil phase-out inertia | **> 50.0** (High structural lock-in) | **5.0 - 15.0** (Low structural lock-in) | Denominator in the penalty term. A small $\lambda$ drags the growth rate negative very quickly, forcing rapid retirement. |
 
 ## 9. Method Summary
 
