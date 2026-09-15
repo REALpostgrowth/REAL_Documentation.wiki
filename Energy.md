@@ -130,6 +130,18 @@ Below is a snapshot of the **World** average baseline parameters used in the mod
 | Utility Solar PV (UPV) | 20% |
 | Distributed Solar PV (DPV) | 15% |
 
+### 9.6 Material Footprint Derivation
+To track the physical resource implications of the evolving grid, the module calculates the material footprints (e.g., steel, concrete, aluminum, copper, neodymium) required to build and maintain the installed generation capacity. 
+
+**Source Data:**
+Material intensity parameters are sourced from Deetman et al. (2021). This dataset provides material intensities in ton/MW peak capacity for 27 distinct electricity generation technologies used in the IMAGE/TIMER integrated assessment framework.
+
+**Technology Mapping Logic:**
+Because the REAL-IAM framework aggregates energy generation into a streamlined set of primary carriers to maintain agent predictability, a many-to-one dictionary maps the 27 highly specific technologies from the Deetman dataset to the module's endogenous energy carriers. 
+
+*   **Direct Matches:** Standard technologies map identically to their IAM carriers (e.g., `Wind onshore` $\rightarrow$ `Onshore`, `Hydro` $\rightarrow$ `Hydro`).
+*   **Behavioral Proxies:** Technologies lacking a direct 1:1 match are assigned based on operating behavior and capacity factor profiles. For example, `Waste` and `Other Renewables` (such as geothermal) operate as dispatchable thermal plants; they are mapped to `Solid_Biomass` to preserve a steady baseload profile rather than being mismatched with intermittent renewables. `CSP` is mathematically mapped to `UPV`.
+*   **Primary Feedstock Grouping:** Variants incorporating Combined Heat and Power (CHP) or Carbon Capture and Storage (CCS) are mapped strictly to their primary underlying fuel carrier. For example, both `IGCC` (Integrated Gasification Combined Cycle) and `Coal + CCS` map to `Coal`, ensuring that upstream primary energy accounting correctly reflects the root feedstock being consumed.
 
 ## 10. How To Run
 ```bash
@@ -151,3 +163,5 @@ energy_state, material_state = energy_supply.compute_step()
 Zhu, Z., Mao, H., Yu, R. et al. (2026). Integrated planning of net-zero power systems for all. Nat Energy. https://doi.org/10.1038/s41560-026-02054-1
 
 SciPy Optimization Documentation (Brent's Algorithm): https://docs.scipy.org/doc/scipy/reference/optimize.html
+
+Deetman, S., de Boer, H. S., Van Engelenburg, M., van der Voet, E., & van Vuuren, D. P. (2021). Projected material requirements for the global electricity infrastructure – generation, transmission and storage. *Resources, Conservation and Recycling*, 164, 105200. https://doi.org/10.1016/j.resconrec.2020.105200
