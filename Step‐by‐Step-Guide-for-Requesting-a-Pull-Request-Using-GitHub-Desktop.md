@@ -40,7 +40,8 @@ In GitHub Desktop:
 2. Click **Branch** in the top menu.
 3. Click **Update from main**.
 
-**WARNING:** If using GitHub desktop, ensure all your local changes are committed before updating from main, as this can silently delete uncommitted changes
+> [!IMPORTANT]  
+> If using GitHub desktop, ensure all your local changes are committed before updating from main, as this can silently delete uncommitted changes.
 
 <img width="752" height="662" alt="image" src="https://github.com/user-attachments/assets/1e54b28c-0568-4a9c-9cfc-6be11378e755" />
 
