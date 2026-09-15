@@ -10,7 +10,7 @@ Throughout all modules, units should be consistent for consumption, production, 
 State objects should have a consistent structure:
 
 * Type: Dictionaries
-* Keys: firsts is **Region**, second is **Quantile**, if applicable.
+* Keys: first is **Region**, second is **Quantile**, if applicable.
 * Leaf: dataframes, where the index is the variable (e.g., energy carrier or material category), and a **'value'** column contains the data, and **'unit'** column the units, which for materials and energy should match the canonical units
 
 **Story object structure**
