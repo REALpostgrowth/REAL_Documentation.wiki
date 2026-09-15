@@ -2,16 +2,16 @@
 
 Throughout all modules, units should be consistent for consumption, production, imports and exports
 
-Materials: **Mt**
-Energy: **TJ**
+* Materials: **Mt**
+* Energy: **TJ**
 
 **State object structure**
 
 State objects should have a consistent structure:
 
-Dictionaries with region as the first key, quantile as the second if applicable.
-
-Inside should be dataframes, where the index is the variable (e.g., energy carrier or material category), and a 'value' column contains the data, and 'unit' column the units, which for materials and energy should match the canonical units.
+* Type: Dictionaries
+* Keys: firsts is **Region**, second is **Quantile**, if applicable.
+* Leaf: dataframes, where the index is the variable (e.g., energy carrier or material category), and a **'value'** column contains the data, and **'unit'** column the units, which for materials and energy should match the canonical units
 
 **Story object structure**
 
@@ -19,19 +19,19 @@ numpy array with dim 1 region, dim 2 quantiles, dim 3 the subcategory (e.g passe
 
 **Energy carriers considered**
 
-See module class
+_To finish, details in module class_
 
 **Materials considered**
 
-See module class
+_To finish, details in module class_
 
 **Emissions considered**
 
-See module class
+_To finish, details in module class_
 
 **Other shared assumptions**
 
-E.g., conversion factors for materials (like concrete to cement) and energy (gasoline to crude oil)
+_To finish, including, e.g., conversion factors for materials (like concrete to cement) and energy (gasoline to crude oil)_
 
 **Useful ways of access shared data**
 
@@ -42,11 +42,12 @@ Attributes in the model class must be accessed via self.model.attribute_name
 Attributes from other modules are accessed via self.model.module_name.attribute_name
 
 Below are some key attributes and how to access these:
-self.model.data_prepper.regions
-self.quantiles, etc.
+
+* self.model.data_prepper.regions
+* self.quantiles, etc.
 
 
-----
+_Notes to be integrated into the above_
 -Call the start year, the actual year time step, and the final year with respectively self.model.start_year, self.model.year and self.model.horizon_year
 -State of (output) variables for each module
 -Story of (output) variables
