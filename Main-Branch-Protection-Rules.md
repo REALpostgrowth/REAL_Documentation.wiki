@@ -31,6 +31,7 @@ This means developers cannot normally push changes directly into main. Instead, 
 * Create or use a development branch.
 * Commit their changes to that branch.
 * Push the branch to GitHub.
+* Update from the main (and deal with eventual conflicts)
 * Open a pull request from their branch into main.
 
 **What This Means**
