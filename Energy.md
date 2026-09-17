@@ -18,6 +18,7 @@ This module bridges the gap between end-use energy demand and physical energy su
 | Target Generation Share ($s_i$) | Parameter (Float) | Exogenous Scenario Data | Yes | Percentage share for each carrier at $t_{target}$. |
 | Total Target Demand ($D_{target}$) | Parameter (Float) | Exogenous Scenario Data | Yes | Absolute demand reference used *only* for curve calibration. |
 | Empirical Growth Rates ($g_0$) | Parameter (Float) | Historic Data / Prepper | Yes | Base-year growth rate for each energy carrier. |
+| `data_to_load_for_energy_mappings.csv` | CSV File | `data/energy/` | Yes | Contains physical constants, thermal efficiencies, regional capacity factors, emission factor mappings, and lifecycle upstream emission rates. |
 
 ## 5. Main Outputs
 | Output | Type / Format | Used By | Notes |
