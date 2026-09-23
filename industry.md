@@ -1,3 +1,5 @@
+***disclaimer: recently the industry module has been divided between trade and industry, and therefore a large part of what is explained here is in fact temporarily in the trade module, but I'm going to edit it once we have a more definitive configuration***
+
 ## 1. Overview
 Short description of what the module does and why it exists.
 
