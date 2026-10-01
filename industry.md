@@ -1,5 +1,3 @@
-***disclaimer: recently the industry module has been divided between trade and industry, and therefore a large part of what is explained here is in fact temporarily in the trade module, but I'm going to edit it once we have a more definitive configuration***
-
 ## 1. Overview
 Short description of what the module does and why it exists.
 
@@ -15,7 +13,6 @@ Its role is to take the output of the Trade module: the activity in each sector 
 
 ## 4. Main Inputs
 
-
 | Input | Type / Format | Source Module or File | Required? | Notes |
 |--------|--------------|----------------------|----------|-------|
 | `initial_energy_intensity` | CSV | `initial_energy_intensity_industry.csv` | Yes | Energy intensities per material/sector and energy carrier in the first year |
@@ -30,7 +27,6 @@ Its role is to take the output of the Trade module: the activity in each sector 
 |energy_state|dictionary|Energy|---|
 |energy_story|df|Energy|---|
 
-| Example output | CSV / dataframe / object | Module Y | Brief explanation |
 
 ## 6. Connections With Other Modules
 Describe dependencies and relationships.
@@ -43,6 +39,7 @@ Describe dependencies and relationships.
 ## 7. Key Assumptions
 The module works at the global level with 10 regions. It differentiates between region of consumption (following the modules that feed the industry module) and region of production, in order to allocate impacts in the UNFCCC classification and also to define well to which energy system this energy demand will provide to.
 The temporal resolution is yearly, as the whole model.
+
 Scenario assumptions:
 In the current version, energy intensities are also the same for all regions. Technology transitions are deterministic and linear (adjusted a bit by demand). There are no capacity constraints.
 
@@ -98,6 +95,7 @@ The module outputs final energy demand by consumption region, quantile, producti
 # AFOLU
 # other_demand
 ```
+
 ### 10.1. Standalone industry testing
 This version of the code doesn't have standalone testing, but it has some old references from the previous version to reconstruct this feature: look for `self._use_mock` and set to `True`. Optional list of material names for the synthetic inputs, default set to `['Steel', 'Cement']`. The default `mock_value` is = 1 and the same for all the synthetic inputs.
 
