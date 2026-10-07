@@ -14,8 +14,9 @@ The buildings module estimates the material requirements for the build-out and m
 Floor space and Stocks are homogenised in such a way that source data for floor space from Marinova is homogenised with the material data for construction. We adjust the floor space data in such a way that there are no major year-to-yar deviations in material intensity of newly constructed floors.
 
 | Input | Type / Format | Source Module or File | Required? | Notes |
-| Historical floor space (m2) | CSV | "Stock_floor_data_R10" | Yes | Source: Marinova et al., 2020 for Residential Buildings; Deetman et al., 2020 for Non-residential buildings |
-| Historical stocks (Gigatonnes) | CSV | "Stock_floor_data_R10" | Yes | Source: Wiedenhofer, 2024 |
+| --- | --- | --- | --- | --- |
+| Historical floor space (m²) | CSV | `Stock_floor_data_R10` | Yes | Source: Marinova et al., 2020 for Residential Buildings; Deetman et al., 2020 for Non-residential buildings |
+| Historical stocks (Gt) | CSV | `Stock_floor_data_R10` | Yes | Source: Wiedenhofer, 2024 |
 
 Transmittance parameters, Weibull parameters for life-span/replacement dynamics of buildings, Shares of single-family and multiple-family buildings
 |Building envelope parameters|CSV for list of parameters|"Building envelope"|Yes|Source: Mastrucci et al., 2019; Mastrucci et al., 2021 (MESSAGEix- Buildings);|
