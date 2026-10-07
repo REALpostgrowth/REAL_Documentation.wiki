@@ -17,10 +17,12 @@ Floor space and Stocks are homogenised in such a way that source data for floor 
 | --- | --- | --- | --- | --- |
 | Historical floor space (m²) | CSV | `Stock_floor_data_R10` | Yes | Source: Marinova et al., 2020 for Residential Buildings; Deetman et al., 2020 for Non-residential buildings |
 | Historical stocks (Gt) | CSV | `Stock_floor_data_R10` | Yes | Source: Wiedenhofer, 2024 |
-| Building envelope parameters | CSV for a list of parameters | `Building envelope` | Yes | Source: Mastrucci et al., 2019; Mastrucci et al., 2021 (MESSAGEix- Buildings) |
+| Weibull parameters for replacement dynamics | CSV for a list of parameters | `Building envelope` | Yes | Source: Mastrucci et al., 2019; Mastrucci et al., 2021 (MESSAGEix- Buildings) |
+| Transmittance parameters | CSV for a list of parameters | `Building envelope` | Yes | Source: Mastrucci et al., 2019; Mastrucci et al., 2021 (MESSAGEix- Buildings) |
+| Shares of single- and multiple-family buildings | CSV for a list of parameters | `Building envelope` | Yes | Source: Mastrucci et al., 2019; Mastrucci et al., 2021 (MESSAGEix- Buildings) |
+| Heating and cooling tech | CSV for a list of parameters | `Heating and cooling technologies` | Yes | Source: Different sources for technology shares, Mastrucci et al., 2021 (MESSAGEix- Buildings) and own assumptions|
+| Energy and Material requirements for appliances | CSV | `Intensities_apps` | Yes | Source: Bento, 2023 |
 
-Transmittance parameters, Weibull parameters for life-span/replacement dynamics of buildings, Shares of single-family and multiple-family buildings
-|Building envelope parameters|CSV for list of parameters|"Building envelope"|Yes|Source: Mastrucci et al., 2019; Mastrucci et al., 2021 (MESSAGEix- Buildings);|
 
 Heating and cooling technologies
 
