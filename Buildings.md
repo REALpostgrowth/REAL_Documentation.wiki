@@ -17,6 +17,7 @@ Floor space and Stocks are homogenised in such a way that source data for floor 
 | --- | --- | --- | --- | --- |
 | Historical floor space (m²) | CSV | `Stock_floor_data_R10` | Yes | Source: Marinova et al., 2020 for Residential Buildings; Deetman et al., 2020 for Non-residential buildings |
 | Historical stocks (Gt) | CSV | `Stock_floor_data_R10` | Yes | Source: Wiedenhofer, 2024 |
+| Building envelope parameters | CSV for a list of parameters | `Building envelope` | Yes | Source: Mastrucci et al., 2019; Mastrucci et al., 2021 (MESSAGEix- Buildings) |
 
 Transmittance parameters, Weibull parameters for life-span/replacement dynamics of buildings, Shares of single-family and multiple-family buildings
 |Building envelope parameters|CSV for list of parameters|"Building envelope"|Yes|Source: Mastrucci et al., 2019; Mastrucci et al., 2021 (MESSAGEix- Buildings);|
