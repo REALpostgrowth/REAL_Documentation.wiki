@@ -8,11 +8,20 @@ Short description of what the module does and why it exists.
 - Last updated: 07/10/2026
 
 ## 3. Purpose in REAL_IAM
-The buildings module estimates the material and energy requirements associated with the build-out, maintenance and services provided by buildings both in the residential and commercial sectors. It tracks access housing across 10 population deciles in each region.
+The buildings module estimates the material requirements for the build-out and maintenance of the building stock. It also estimates energy requirements associated with energy services in the homes and commercial buildings. It tracks access to housing and energy services across ten population deciles over time in each region, and is used to analyse the evolution of decent living gaps under different scenarios.
 
 ## 4. Main Inputs
+Floor space and Stocks are homogenised in such a way that source data for floor space from Marinova is homogenised with the material data for construction. We adjust the floor space data in such a way that there are no major year-to-yar deviations in material intensity of newly constructed floors.
+
 | Input | Type / Format | Source Module or File | Required? | Notes |
-|---|---|---|---|---|
+|Historical floor space (m2)|CSV|"Stock_floor_data_R10"|Yes|Source: Marinova et al., 2020 for Residential Buildings; Deetman et al., 2020 for Non-residential buildings;|
+|Historical stocks (Gigatonnes)|CSV|"Stock_floor_data_R10"|Yes|Source: Wiedenhofer, 2024|
+
+Transmittance parameters, Weibull parameters for life-span/replacement dynamics of buildings, Shares of single-family and multiple-family buildings
+|Building envelope parameters|CSV for list of parameters|"Building envelope"|Yes|Source: Mastrucci et al., 2019; Mastrucci et al., 2021 (MESSAGEix- Buildings);|
+
+Heating and cooling technologies
+
 | Example input | CSV / dataframe / parameter | Module X | Yes | Brief explanation |
 
 ## 5. Main Outputs
