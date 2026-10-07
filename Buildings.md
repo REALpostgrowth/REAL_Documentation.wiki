@@ -23,9 +23,6 @@ Floor space and Stocks are homogenised in such a way that source data for floor 
 | Heating and cooling tech | CSV for a list of parameters | `Heating and cooling technologies` | Yes | Source: Different sources for technology shares, Mastrucci et al., 2021 (MESSAGEix- Buildings) and own assumptions|
 | Energy and Material requirements for appliances | CSV | `Intensities_apps` | Yes | Source: Bento, 2023 |
 
-
-Heating and cooling technologies
-
 | Example input | CSV / dataframe / parameter | Module X | Yes | Brief explanation |
 
 ## 5. Main Outputs
