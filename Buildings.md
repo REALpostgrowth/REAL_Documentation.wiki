@@ -2,13 +2,13 @@
 Short description of what the module does and why it exists.
 
 ## 2. Developers / Maintainers
-- Original developer:
-- Current maintainer:
-- Contact:
-- Last updated:
+- Original developer: Aljoša Slameršak (@Yoshi3000)
+- Current maintainer: Aljoša Slameršak (@Yoshi3000)
+- Contact: aljosa.slamersak@uab.cat
+- Last updated: 07/10/2026
 
 ## 3. Purpose in REAL_IAM
-Explain the role of this module in the broader model/workflow.
+The buildings module estimates the material and energy requirements associated with the build-out, maintenance and services provided by buildings both in the residential and commercial sectors. It tracks access housing across 10 population deciles in each region.
 
 ## 4. Main Inputs
 | Input | Type / Format | Source Module or File | Required? | Notes |
