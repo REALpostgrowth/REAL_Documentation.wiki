@@ -28,6 +28,9 @@ Floor space and Stocks are homogenised in such a way that source data for floor 
 ## 5. Main Outputs
 | Output | Type / Format | Used By | Notes |
 |---|---|---|---|
+| `self.Material_demand_histr` | dataframe | Industry | Total material requirements for appliances |
+| `self.Energy_demand_hist` | dataframe | Energy | Total energy requirements for appliances |
+
 | Example output | CSV / dataframe / object | Module Y | Brief explanation |
 
 ## 6. Connections With Other Modules
