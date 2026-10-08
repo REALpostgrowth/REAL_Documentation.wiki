@@ -35,6 +35,8 @@ Describe dependencies and relationships.
 
 | Connected Module | Direction | What Is Exchanged | Notes |
 |---|---|---|---|
+| Regional Consumption | Input from | Desired Floor Space | This module specifies the desired aggregate floor space, my module specifies if this can be provided |
+
 | Module A | Input from | Data / parameters | |
 | Module B | Output to | Results / indicators | |
 
