@@ -8,7 +8,7 @@ Short description of what the module does and why it exists.
 - Last updated: 07/10/2026
 
 ## 3. Purpose in REAL_IAM
-The buildings module estimates the material requirements for the build-out and maintenance of the building stock. It also estimates energy requirements associated with energy services in the homes and commercial buildings. It tracks access to housing and energy services across ten population deciles over time in each region, and is used to analyse the evolution of decent living gaps under different scenarios.
+The buildings module estimates the material requirements for the build-out and maintenance of the building stock. It also estimates energy requirements associated with energy services in the homes and commercial buildings. It tracks access to housing and energy services across ten population quantiles over time in each region, and is used to analyse the evolution of decent living gaps under different scenarios.
 
 ## 4. Main Inputs
 Floor space and Stocks are homogenised in such a way that source data for floor space from Marinova is homogenised with the material data for construction. We adjust the floor space data in such a way that there are no major year-to-yar deviations in material intensity of newly constructed floors.
@@ -36,6 +36,8 @@ Describe dependencies and relationships.
 | Connected Module | Direction | What Is Exchanged | Notes |
 |---|---|---|---|
 | Regional Consumption | Input from | Desired Floor Space | This module specifies the desired aggregate floor space, my module specifies if this can be provided |
+| Inequality | Input from | inequality_state[region][quantile]| Floor space and appliance ownership per quantile |
+
 
 | Module A | Input from | Data / parameters | |
 | Module B | Output to | Results / indicators | |
