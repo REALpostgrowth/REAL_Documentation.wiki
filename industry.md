@@ -5,7 +5,7 @@ The Industry module estimates final energy demand in industrial production based
 - Original developer: Laura À. Pérez-Sánchez (@lapersanc)
 - Current maintainer: Laura À. Pérez-Sánchez (@lapersanc)
 - Contact: laura.perez.sanchez[at]uab.cat
-- Last updated: 01/10/2026
+- Last updated: 14/10/2026
 
 ## 3. Purpose in REAL_IAM
 This module implements the Industry component of the broader model. 
@@ -54,6 +54,10 @@ _- Data-cleaning assumptions_
 | Parameter | Meaning | Default | Allowed Values | Notes |
 |---|---|---|---|---|
 |tech_transition_speed|it selects the column of `technology_transition_year` that will be activated (p10, p50, p90) in order to assume a faster or slower technological transition in industry (which year will the steady state energy intensities be reached)|fast/central/slow|---|---|
+|`growth_rate_threshold`|Material demand decline rate, relative to the previous simulation year, to define the function that delays the transition.|0.25|---|Expressed as a fraction, e.g. 5% = 0.05|
+|`degrowth_rate_threshold`|Material demand decline rate, relative to the previous simulation year, to define the function that accelerates the technology transition.|0.25|---|Expressed as a fraction, e.g. 5% = 0.05|
+|`high_demand_year_shift`|Adjustment applied to the effective technology-transition year when average material demand growth exceeds growth_rate_threshold.|-4|Integer|---|
+|`low_demand_year_shift`|Adjustment applied to the effective technology-transition year when average material demand decline exceeds degrowth_rate_threshold.|4|Integer|---|
 
 ## 9. Method Summary
 _Briefly explain the logic, equations, algorithms, or workflow used by the module._
@@ -78,7 +82,11 @@ where i = sector, e = energy carrier, r = region of consumption, q = quantile an
 
 Energy intensities are estimated dynamically for each material and energy carrier, currently assuming a global average intensity that is applied across all production regions. For each material, carrier-specific intensities evolve over time through a linear interpolation between present-day and future technology-specific values, reaching the target intensity in a scenario-dependent transition year (fast, central, or slow transition pathways). This approach captures gradual technological change, such as electrification, efficiency improvements, fuel switching, or the deployment of hydrogen-based production processes.
 
-In addition, intensity trajectories are adjusted according to changes in material demand relative to the baseline year. The rationale is that the pace of technological transition may depend on the scale of production required given that this sector has a lot of inertia and capacity increases are slow. When demand falls substantially, lower energy intensities can be achieved more easily, for example through higher recycled content, faster replacement of existing production capacity (fewer dependence on old capacity), or a greater penetration of best-available technologies. Conversely, when demand grows strongly, part of the production may need to rely on existing less-efficient technologies or additional marginal capacity, resulting in slightly higher average energy intensities. Technology transitions are delayed by two years when material demand grows by more than 5% per year on average relative to the initial simulation year, reflecting the difficulty of transforming production systems while rapidly expanding capacity. Conversely, demand contraction greater than 5% per year advances the transition by two years. 
+In addition, intensity trajectories are adjusted according to changes in material demand relative to the baseline year. The rationale is that the pace of technological transition may depend on the scale of production required given that this sector has a lot of inertia and capacity increases are slow. When demand falls substantially, lower energy intensities can be achieved more easily, for example through higher recycled content, faster replacement of existing production capacity (fewer dependence on old capacity), or a greater penetration of best-available technologies. Conversely, when demand grows strongly, part of the production may need to rely on existing less-efficient technologies or additional marginal capacity, resulting in slightly higher average energy intensities. Technology transitions are delayed by four years when material demand grows by more than 25% per year relative to the previous simulation year, reflecting the difficulty of transforming production systems while rapidly expanding capacity. Conversely, demand contraction greater than 25% advances the transition by four years. 
+
+<img width="806" height="488" alt="image" src="https://github.com/user-attachments/assets/6ec52a0b-fbef-48ad-a2de-e254b5362cfd" />
+
+Figure: number of elapsed years by intra-year material demand variation.
 
 The module outputs final energy demand by consumption region, quantile, production region, and energy carrier, while storing historical results for scenario analysis and visualization.
 
