@@ -3,7 +3,7 @@ The Industry module estimates final energy demand in industrial production based
 
 ## 2. Developers / Maintainers
 - Original developer: Laura À. Pérez-Sánchez (@lapersanc)
-- Current maintainer: Laura À. Pérez-Sánchez (@lapersanc)
+- Current maintainer: Joel Millward-Hopkins
 - Contact: laura.perez.sanchez[at]uab.cat
 - Last updated: 14/10/2026
 
